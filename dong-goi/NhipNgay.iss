@@ -97,7 +97,7 @@ begin
   try
     repeat
       if (T.Name <> '.') and (T.Name <> '..') and (Pos('unins', Lowercase(T.Name)) <> 1) then
-        DelTree(Goc + '\' + T.Name, True, True, True);
+        DelTree(Goc + '\' + T.Name, T.Attributes and FILE_ATTRIBUTE_DIRECTORY <> 0, True, True);
     until not FindNext(T);
   finally
     FindClose(T);

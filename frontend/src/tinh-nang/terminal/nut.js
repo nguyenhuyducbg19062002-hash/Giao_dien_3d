@@ -1,6 +1,6 @@
 /* Nút bấm một chạm: { ten, lenh }. cauHinh.terminal.nut = null là dùng bộ này; chỉ gồm lệnh xem, không đổi gì trên máy. */
 export const NUT_MAC_DINH = [
-  { ten: 'Mở dự án', lenh: 'cd D:\\IT\\NhipNgay\\app' },
+  { ten: 'Thư mục của tôi', lenh: 'cd ~' },
   { ten: 'Thay đổi code', lenh: 'git status' },
   {
     ten: 'Dung lượng ổ đĩa',
