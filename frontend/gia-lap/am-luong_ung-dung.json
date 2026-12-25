@@ -1,0 +1,20 @@
+[
+  {
+    "id": "am-bao",
+    "ten": "Âm báo Windows",
+    "muc": 100,
+    "tatTieng": false
+  },
+  {
+    "id": "spotify",
+    "ten": "Spotify",
+    "muc": 80,
+    "tatTieng": false
+  },
+  {
+    "id": "msedge.exe",
+    "ten": "Microsoft Edge",
+    "muc": 100,
+    "tatTieng": true
+  }
+]

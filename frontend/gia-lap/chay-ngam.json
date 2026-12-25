@@ -1,0 +1,90 @@
+[
+  {
+    "id": "zalo",
+    "ten": "Zalo",
+    "moTa": "Nhắn tin và gọi điện",
+    "mb": 2028,
+    "heThong": false,
+    "canhBao": "Tắt thì không nhận tin nhắn mới."
+  },
+  {
+    "id": "windows",
+    "ten": "Windows",
+    "moTa": "Các phần của Windows",
+    "mb": 410,
+    "heThong": true,
+    "canhBao": null
+  },
+  {
+    "id": "tien-ich",
+    "ten": "Tiện ích Windows",
+    "moTa": "Bảng tin và thời tiết của Windows",
+    "mb": 300,
+    "heThong": false,
+    "canhBao": null
+  },
+  {
+    "id": "spotify",
+    "ten": "Spotify chạy nền",
+    "moTa": "Phần khởi động sẵn, tắt được",
+    "mb": 269,
+    "heThong": false,
+    "canhBao": null
+  },
+  {
+    "id": "dien-thoai",
+    "ten": "Liên kết điện thoại",
+    "moTa": "Nối máy tính với điện thoại",
+    "mb": 149,
+    "heThong": false,
+    "canhBao": null
+  },
+  {
+    "id": "xbox",
+    "ten": "Xbox",
+    "moTa": "Dịch vụ game của Xbox",
+    "mb": 139,
+    "heThong": false,
+    "canhBao": null
+  },
+  {
+    "id": "hinh-nen-dong",
+    "ten": "Hình nền động khác",
+    "moTa": "Trùng việc với Nhịp Ngày, nên tắt",
+    "mb": 92,
+    "heThong": false,
+    "canhBao": null
+  },
+  {
+    "id": "nhip-ngay",
+    "ten": "Nhịp Ngày",
+    "moTa": "Chính là ứng dụng này",
+    "mb": 89,
+    "heThong": true,
+    "canhBao": null
+  },
+  {
+    "id": "vanguard",
+    "ten": "Riot Vanguard",
+    "moTa": "Chống gian lận của game Riot",
+    "mb": 59,
+    "heThong": false,
+    "canhBao": "Muốn chơi lại game thì phải khởi động lại máy."
+  },
+  {
+    "id": "onedrive",
+    "ten": "OneDrive",
+    "moTa": "Đồng bộ ảnh và tài liệu",
+    "mb": 30,
+    "heThong": false,
+    "canhBao": "Ảnh chụp màn hình có thể đang lưu trong OneDrive, tắt thì ngừng đồng bộ."
+  },
+  {
+    "id": "phan-mem-ten-rat-dai.exe",
+    "ten": "Phần mềm có cái tên rất dài để thử xuống dòng",
+    "moTa": "Công ty Trách nhiệm Hữu hạn Một Thành Viên",
+    "mb": 0,
+    "heThong": false,
+    "canhBao": null
+  }
+]
