@@ -116,7 +116,7 @@ public final class CongNoiBo implements AutoCloseable {
     private void nhan(HttpExchange x) throws IOException {
         try (x) {
             // chưa đọc hết thân yêu cầu thì HttpServer cắt cả kết nối, lệnh gửi ngay sau trên kết nối đó bị rơi
-            if (!x.getRequestMethod().equals("POST")) x.getRequestBody().readNBytes(1);
+            if (x.getRequestMethod().equals("GET")) x.getRequestBody().readNBytes(1);
             String duong = x.getRequestURI().getPath();
             if (!("127.0.0.1:" + cong()).equals(x.getRequestHeaders().getFirst("Host"))) tra(x, 403, "text/plain", new byte[0]);
             else if (duong.equals("/vao")) vao(x);

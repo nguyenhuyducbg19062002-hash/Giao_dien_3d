@@ -22,3 +22,4 @@
 | Tên trong Thùng rác hiện cả đường dẫn cũ | Windows trả tên kèm đường dẫn | Chỉ lấy phần sau dấu gạch chéo cuối | `backend/src/test/java/nhipngay/windows/ThungRacTest.java > giuDuoiKhiWindowsGiauDuoi` |
 | Thỉnh thoảng một lệnh báo mất kết nối | Lệnh đọc không mở thân yêu cầu nên HttpServer cắt kết nối mà không báo | Luôn gọi getRequestBody() trước khi trả lời | `backend/src/test/java/nhipngay/cong/GiuKetNoiTest.java > haiLenhDocLienTiepDungChungMotKetNoi` |
 | Biểu tượng lối tắt bé xíu giữa khung | Tệp chỉ có biểu tượng nhỏ, Windows đặt vào giữa khung lớn | Thấy hình lọt thỏm thì xin lại cỡ nhỏ hơn | `backend/src/test/java/nhipngay/windows/BieuTuongNhoTest.java > hinhBeGiuaKhungTrongThiXinCoNhoHon` |
+| Không lưu được cấu hình nào | Sửa kết nối đã đọc mất byte đầu của lệnh PUT | Chỉ đọc bỏ thân của lệnh GET; sửa cổng thì phải thử cả lưu cấu hình trên app thật | `backend/src/test/java/nhipngay/cong/GiuKetNoiTest.java > lenhPutNhanDuNguyenThan` |

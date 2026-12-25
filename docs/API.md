@@ -106,7 +106,7 @@ GET cap-nhat/tim → `[{ten, duong, phienBan}]` trong Tải xuống và Màn hì
 - Giao diện web tải lên chạy trong khung cách ly, chính sách ở `ChinhSachGoi`: chỉ đọc tệp của chính nó, không ra mạng.
 
 ## Tệp, cài và gỡ ứng dụng (`TepApi`, `ManHinhTepApi`, `CaiDatUngDungApi`)
-Các lệnh đã đăng ký: `GET tep/goc`, `GET tep/gan-day`, `GET tep/viec`, `GET tep/chu`, `tệp tep/noi-dung`, `tệp tep/anh-nho`, `POST `, `GET man-hinh/tep`.
+Thêm so với bảng trên: `POST tep/thong-tin`, `GET tep/viec?id=`, `POST tep/viec/huy`, `GET tep/chu?duong=`. Nhóm `cai-dat-ung-dung/`: GET `da-cai`, `da-cai-store`, `winget`, `tep`, `viec`; tệp `anh?id=`; POST `go`, `tim`, `chi-tiet`, `ban-moi`, `cai`, `cap-nhat`, `mo-store`, `chu-ky`, `mo-tep`, `dung`.
 
 - `tep/mo` có thể trả `canXacNhan` khi tệp là chương trình; gửi lại kèm `xacNhan: true`.
 - Cài và gỡ chỉ nhận id do Java phát ra trong lần liệt kê hoặc tìm; `cai`, `cap-nhat` phải kèm `dongY: true`. Tiến độ gửi qua tin `cai-ung-dung`.
