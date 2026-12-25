@@ -23,7 +23,8 @@ class CauTrucTest {
             "cong", Set.of(),
             "windows", Set.of("luutru"),
             "cuaso", Set.of("windows"),
-            "api", Set.of("luutru", "cong", "windows", "cuaso"));
+            "hengio", Set.of("luutru"),
+            "api", Set.of("luutru", "cong", "windows", "cuaso", "hengio"));
 
     @Test void goiChiDungGoiDuocPhep() throws IOException {
         List<String> loi = new ArrayList<>();

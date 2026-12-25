@@ -1,0 +1,73 @@
+/* Kiểu dùng chung giữa các phần của khay. */
+.ks {
+  background: var(--field);
+  border-radius: 20px;
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.kd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.kl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  color: var(--soft);
+}
+.kl :deep(.i) {
+  width: 15px;
+  height: 15px;
+}
+.kl:hover {
+  background: var(--panel);
+}
+.kl.on {
+  background: var(--acc);
+  color: var(--at);
+}
+.kr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 0;
+  width: 100%;
+  text-align: left;
+}
+.kr > div {
+  flex: 1;
+  min-width: 0;
+}
+.kr b {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.kr small {
+  display: block;
+  color: var(--soft);
+  font-size: 12.5px;
+  line-height: 1.25;
+}
+.kr i {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--soft);
+  white-space: nowrap;
+}
+p,
+h4 {
+  color: var(--soft);
+  font-size: 13.5px;
+}
+h4 {
+  font-size: 13px;
+  font-weight: 700;
+}

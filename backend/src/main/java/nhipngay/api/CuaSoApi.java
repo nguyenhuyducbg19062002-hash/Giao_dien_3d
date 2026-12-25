@@ -27,6 +27,10 @@ public final class CuaSoApi {
             return JsonNull.INSTANCE;
         });
         cong.dangKyDoc("cua-so/tham-so", t -> cuaSo.layThamSo(t.getOrDefault("ten", "")));
+        cong.dangKy("POST cua-so/san-sang", v -> {
+            cuaSo.sanSang(v.getAsJsonObject().get("so").getAsInt());
+            return JsonNull.INSTANCE;
+        });
         cong.dangKy("POST man-hinh-cho", v -> {
             cuaSo.hienManHinhCho();
             return JsonNull.INSTANCE;

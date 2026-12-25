@@ -9,7 +9,7 @@ import nhipngay.luutru.Kho;
 
 /** Đọc và lưu cấu hình. Lưu xong mọi cửa sổ đều nhận được giá trị mới. */
 public final class CauHinhApi {
-    static final Set<String> KHOA = Set.of("giaoDien", "boCuc", "dock", "manHinhCho", "lich", "viecChuaXep", "baoThuc", "thongBao", "nhomUngDung", "boUngDung", "giuChayNgam", "giaoDienTaiLen", "terminal", "khayTep", "anhSangDem");
+    static final Set<String> KHOA = Set.of("giaoDien", "boCuc", "dock", "manHinhCho", "lich", "viecChuaXep", "baoThuc", "thongBao", "nhomUngDung", "boUngDung", "giuChayNgam", "giaoDienTaiLen", "terminal", "khayTep", "anhSangDem", "nhac");
     private final Kho kho;
 
     public CauHinhApi(Kho kho) {

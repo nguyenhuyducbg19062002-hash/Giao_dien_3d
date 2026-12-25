@@ -1,5 +1,6 @@
 package nhipngay.cuaso;
 
+import com.google.gson.JsonNull;
 import com.sun.jna.Native;
 import com.sun.jna.platform.win32.User32;
 import com.sun.jna.platform.win32.WinDef.HWND;
@@ -14,11 +15,13 @@ import java.awt.event.WindowEvent;
 import java.util.List;
 import java.util.function.Consumer;
 import javax.swing.JFrame;
+import javax.swing.Timer;
 import nhipngay.windows.KhungDwm;
 import org.cef.browser.CefBrowser;
 
 /** Cửa sổ thường (Lịch, Tệp, Cài đặt...): khung thật của Windows nên chia màn hình và phím tắt chạy như mọi ứng dụng. */
 final class CuaSoUngDung {
+    private static final int CHO_LUU_MS = 400;
     private final JFrame khung;
     private final NhanChromium nhan;
     final CefBrowser trinhDuyet;
@@ -62,7 +65,13 @@ final class CuaSoUngDung {
 
     void dong() {
         khung.setVisible(false);
-        nhan.dong(trinhDuyet);
-        khung.dispose();
+        // trang cần một nhịp để lưu chữ đang gõ dở
+        nhan.bao(trinhDuyet, "sap-dong", JsonNull.INSTANCE);
+        Timer t = new Timer(CHO_LUU_MS, e -> {
+            nhan.dong(trinhDuyet);
+            khung.dispose();
+        });
+        t.setRepeats(false);
+        t.start();
     }
 }

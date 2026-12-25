@@ -125,6 +125,10 @@ public final class QuanLyCuaSo {
         return e == null ? JsonNull.INSTANCE : e;
     }
 
+    public void sanSang(int so) {
+        nhan.sanSang(so);
+    }
+
     public void hienManHinhCho() {
         EventQueue.invokeLater(cho::hien);
     }
@@ -167,9 +171,22 @@ public final class QuanLyCuaSo {
         nhan.bao(viec, d == null ? JsonNull.INSTANCE : d);
     }
 
+    /** Chỉ gửi tới một cửa sổ ứng dụng, bỏ qua khi nó đang đóng. */
+    public void baoToi(String ten, String viec, JsonElement d) {
+        EventQueue.invokeLater(() -> {
+            CuaSoUngDung c = ungDung.get(ten);
+            if (c != null) nhan.bao(c.trinhDuyet, viec, d);
+        });
+    }
+
     /** Có ứng dụng phủ kín màn hình nào thì lớp nền màn hình đó nghỉ vẽ. */
     public void baoCheKin(java.util.function.Predicate<Rectangle> biChe) {
         EventQueue.invokeLater(() -> nen.forEach(n -> n.baoChe(biChe.test(CuaSoNen.diemAnh(n.manHinh)))));
+    }
+
+    public boolean dangToanManHinh(java.util.function.Predicate<Rectangle> phuKin) {
+        for (GraphicsDevice d : GraphicsEnvironment.getLocalGraphicsEnvironment().getScreenDevices()) if (phuKin.test(CuaSoNen.diemAnh(d))) return true;
+        return false;
     }
 
     private Rectangle giuaManHinh(Trang t) {

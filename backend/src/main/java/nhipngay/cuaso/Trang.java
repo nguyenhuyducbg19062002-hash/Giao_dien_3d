@@ -14,6 +14,7 @@ record Trang(String ten, Loai loai, int rong, int cao) {
             Map.entry("bao-thuc", new Trang("Báo thức", Loai.UNG_DUNG, 900, 700)),
             Map.entry("nhac", new Trang("Spotify", Loai.UNG_DUNG, 460, 640)),
             Map.entry("terminal", new Trang("Terminal", Loai.UNG_DUNG, 900, 560)),
+            Map.entry("cai-ung-dung", new Trang("Cài và gỡ ứng dụng", Loai.UNG_DUNG, 980, 680)),
             Map.entry("menu", new Trang("Menu", Loai.BANG, 460, 700)),
             Map.entry("khay", new Trang("Nút nhanh", Loai.BANG, 430, 760)),
             Map.entry("bang-thong-bao", new Trang("Thông báo", Loai.BANG, 400, 640)),

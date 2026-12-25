@@ -22,6 +22,7 @@ public final class NhanChromium {
     private final CefApp app;
     private final CefClient khach;
     private final Function<String, String> diaChi;
+    private final CanhTrang canh = new CanhTrang(this);
     private final List<CefBrowser> dangMo = new CopyOnWriteArrayList<>();
 
     public NhanChromium(Path thuMucNhan, Path boNhoTam, Function<String, String> diaChi, int congKiemThu) throws Exception {
@@ -55,21 +56,32 @@ public final class NhanChromium {
     }
 
     public CefBrowser taoDac(String trang) {
-        return nho(khach.createBrowser(diaChi.apply(trang), false, false));
+        return nho(khach.createBrowser(diaChi.apply(trang), false, false), trang);
     }
 
     public CefBrowser taoTrongSuot(String trang) {
-        return nho(new TrinhDuyetTrongSuot(khach, diaChi.apply(trang)));
+        return nho(new TrinhDuyetTrongSuot(khach, diaChi.apply(trang)), trang);
     }
 
-    private CefBrowser nho(CefBrowser b) {
+    private CefBrowser nho(CefBrowser b, String trang) {
         dangMo.add(b);
+        canh.theoDoi(b, trang);
         return b;
+    }
+
+    /** Trang đã hiện xong tự báo về (src/main.js). */
+    public void sanSang(int so) {
+        canh.sanSang(so);
     }
 
     public void dong(CefBrowser b) {
         dangMo.remove(b);
+        canh.bo(b);
         b.close(true);
+    }
+
+    void taiLai(CefBrowser b, String trang) {
+        b.loadURL(diaChi.apply(trang));
     }
 
     /** Báo cho mọi cửa sổ; phía Vue nhận ở src/api.js. */

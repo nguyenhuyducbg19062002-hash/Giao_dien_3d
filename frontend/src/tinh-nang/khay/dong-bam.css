@@ -1,0 +1,9 @@
+/* Dòng bấm được trong trang chi tiết. */
+.nut {
+  padding: 8px 10px;
+  border-radius: 16px;
+  background: var(--field);
+}
+.nut:hover {
+  box-shadow: inset 0 0 0 2px var(--acc);
+}

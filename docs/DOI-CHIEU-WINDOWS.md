@@ -28,3 +28,8 @@ App chỉ đổi giao diện, không được làm mất tính năng nào. Trư�
 | Explorer bị khởi động lại | Thanh và lớp nền tự về đúng chỗ | khoi-phuc | Chưa thử | |
 | Trả lại giao diện Windows: thanh tác vụ, hình nền, vùng làm việc | Cài đặt, menu nguồn, biểu tượng khay, tệp Khoi-phuc-Windows | khoi-phuc | Chưa thử | |
 | Khởi động lại máy vẫn đúng cấu hình | Tự chạy cùng Windows | cau-hinh | Chưa thử | |
+| Cài ứng dụng từ .exe, .msi, .msix ngay trong Nhịp Ngày, hộp xin quyền hiện đúng | Tệp, bấm đúp | he-thong | Chưa thử | |
+| Ứng dụng vừa cài tự hiện trong kho, lối tắt tự hiện ngoài màn hình | Kho ứng dụng, màn hình chính | he-thong | Chưa thử | |
+| Gỡ ứng dụng | Kho ứng dụng, chuột phải | he-thong | Chưa thử | |
+| Microsoft Store: tải, cập nhật ứng dụng | Kho ứng dụng, nút Cài ứng dụng | he-thong | Chưa thử | |
+| Tệp và lối tắt thật trên Màn hình | Màn hình chính | man-hinh | Chưa thử | |

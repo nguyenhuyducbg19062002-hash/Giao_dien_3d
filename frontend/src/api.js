@@ -17,6 +17,14 @@ export const doc = (ten) => goi('GET', ten)
 export const gui = (ten, than = {}) => goi('POST', ten, than)
 export const luu = (khoa, giaTri) => goi('PUT', 'cau-hinh', { khoa, giaTri })
 
+/** Gửi nguyên tệp theo dòng, không dồn vào bộ nhớ. */
+export async function guiTep(ten, tep) {
+  const r = await fetch('/api/' + ten, { method: 'POST', body: tep })
+  const d = await r.json()
+  if (!r.ok) throw new LoiJava(d?.loi || 'Không gọi được ' + ten)
+  return d
+}
+
 export const moCuaSo = (ten, thamSo = null) => gui('cua-so/mo', { ten, thamSo })
 export const dongCuaSo = (ten) => gui('cua-so/dong', { ten })
 export const moLienKet = (url) => gui('mo-lien-ket', { url })
@@ -31,3 +39,6 @@ export function nghe(viec, ham) {
 globalThis.nhanTuJava = (viec, duLieu) => {
   for (const h of nguoiNghe.get(viec) ?? []) h(duLieu)
 }
+
+// Java sắp đóng cửa sổ: cho mọi nơi đang gom chữ lưu nốt, như khi trình duyệt rời trang
+if (globalThis.window) nghe('sap-dong', () => window.dispatchEvent(new Event('pagehide')))

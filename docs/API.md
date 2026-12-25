@@ -27,7 +27,7 @@ Cửa sổ ứng dụng vừa mở lần đầu cũng nhận `mo` qua `GET cua-s
 | tệp anh/cua-so?tay= | | PNG |
 | POST chia/xep | `{o: [{ungDung hoặc tay, x, y, w, h}]}` phần của vùng làm việc, 0 đến 1 | mở ứng dụng nếu chưa mở rồi xếp chỗ |
 
-Tin báo: `dang-mo` (cùng dạng GET dang-mo) khi danh sách đổi.
+Tin báo: `dang-mo` (cùng dạng GET dang-mo, thêm `doiChuY` khi cửa sổ nhấp nháy), `ung-dung` (cùng dạng GET ung-dung) khi vừa cài hoặc gỡ. `tay` là chuỗi. `chia/xep` trả lời khi xếp xong, tối đa khoảng 15 giây, 1 đến 9 ô.
 
 ## Hệ thống (`HeThongApi`)
 | Lệnh | Vào | Ra |
@@ -43,7 +43,7 @@ Tin báo: `dang-mo` (cùng dạng GET dang-mo) khi danh sách đổi.
 | POST nguon | `{viec: 'khoa' / 'dang-xuat' / 'ngu' / 'ngu-dong' / 'khoi-dong-lai' / 'tat'}` | |
 | POST anh-sang-dem | `{bat}` | |
 
-Tin báo: `trang-thai-may`.
+Tin báo: `trang-thai-may`, có thêm `boGo` (`VIE`, `ENG` hoặc null). `giuChayNgam`: `id` là giữ, `-id` là đã bỏ giữ.
 
 ## Tệp (`TepApi`)
 | Lệnh | Vào | Ra |
@@ -76,7 +76,7 @@ Tin báo: `trang-thai-may`.
 | tệp nhac/nghe?id= | | hỗ trợ tua |
 | POST chuong/tat, chuong/hoan | `{id}` | |
 
-Tin báo tới trang `chuong`, `thong-bao`: `mo` kèm nội dung.
+`chuong/hoan` trả `{luc}`, nhận cả id thông báo (nhắc lại sau 10 phút); `nhac/xoa` trả `{daDoi}`. Tin `mo` tới `chuong`: `{id, ten, am, lai, lan, con, giay}`; tới `thong-bao`: `{ds}`. Mục `baoThuc` có `tam: true` là bản báo lại do Java tạo.
 
 ## Terminal, nhạc (`TerminalApi`, `PhuongTienApi`)
 | Lệnh | Vào | Ra |
@@ -93,3 +93,11 @@ Tin báo: `terminal` `{id, chu}` hoặc `{id, xong: mã, thuMuc, nhanh}`; `phuon
 | Lệnh | Vào | Ra |
 |---|---|---|
 | POST cap-nhat | `{duong}` tệp NhipNgay-Setup-*.exe | `{phienBan}`, app tự tắt và cài |
+
+GET cap-nhat/tim → `[{ten, duong, phienBan}]` trong Tải xuống và Màn hình.
+
+## Bổ sung
+- `POST terminal/chay {lenh, dongY?}` trả `{id}` hoặc `{hoiLai: 'lý do'}`; `POST terminal/nhap {chu}` trả lời chương trình đang hỏi; `GET terminal` có thêm `id, lenh` khi đang chạy; tin `terminal` có thêm `loi`, `daDung`, `dongPhien`. Tin `terminal` và `phuong-tien` chỉ gửi tới cửa sổ của nó.
+- `cauHinh.nhac`: `[{ma: 'playlist/<22 ký tự>', ten}]`.
+- Tin `hoi-tham` {số}: trang mới mở đáp `POST cua-so/san-sang {so}`, không đáp thì bị tải lại (`CanhTrang`).
+- Tin `sap-dong`: cửa sổ sắp đóng, `api.js` đổi thành sự kiện `pagehide` để nơi gom chữ lưu nốt.
