@@ -1,0 +1,101 @@
+[
+  {
+    "id": "r:1",
+    "ten": "Google Chrome",
+    "hang": "Google LLC",
+    "phienBan": "159.0.8154.113",
+    "kb": 530524,
+    "ngay": "2026-12-22",
+    "canhBao": null,
+    "khongGo": null,
+    "thanhPhan": false
+  },
+  {
+    "id": "r:2",
+    "ten": "Zalo 26.11.12",
+    "hang": "VNG Corp.",
+    "phienBan": "26.11.12",
+    "kb": 571948,
+    "ngay": "2026-11-24",
+    "canhBao": null,
+    "khongGo": null,
+    "thanhPhan": false
+  },
+  {
+    "id": "r:3",
+    "ten": "Liên Minh Huyền Thoại",
+    "hang": "Riot Games, Inc",
+    "phienBan": "",
+    "kb": 39556962,
+    "ngay": "2026-12-20",
+    "canhBao": null,
+    "khongGo": null,
+    "thanhPhan": false
+  },
+  {
+    "id": "r:4",
+    "ten": "Đấu Trường Chân Lý",
+    "hang": "Riot Games, Inc",
+    "phienBan": "",
+    "kb": 16735845,
+    "ngay": "2026-12-20",
+    "canhBao": null,
+    "khongGo": null,
+    "thanhPhan": false
+  },
+  {
+    "id": "r:5",
+    "ten": "Microsoft Visual C++ 2013 Redistributable (x64) - 12.0.30501",
+    "hang": "Microsoft Corporation",
+    "phienBan": "12.0.30501.0",
+    "kb": 21062,
+    "ngay": "2026-08-23",
+    "canhBao": "Đây là thư viện mà ứng dụng khác cần để chạy. Gỡ rồi một số ứng dụng và trò chơi có thể không mở được.",
+    "khongGo": null,
+    "thanhPhan": false
+  },
+  {
+    "id": "r:6",
+    "ten": "NVIDIA Graphics Driver 610.78",
+    "hang": "NVIDIA Corporation",
+    "phienBan": "610.78",
+    "kb": null,
+    "ngay": "2026-08-23",
+    "canhBao": "Đây là driver hoặc phần điều khiển thiết bị. Gỡ rồi màn hình, âm thanh hoặc chuột có thể chạy không đúng.",
+    "khongGo": null,
+    "thanhPhan": false
+  },
+  {
+    "id": "r:7",
+    "ten": "Microsoft Edge",
+    "hang": "Microsoft Corporation",
+    "phienBan": "159.0.4402.78",
+    "kb": 3992388,
+    "ngay": "2026-12-24",
+    "canhBao": null,
+    "khongGo": "Hãng không cho gỡ ứng dụng này.",
+    "thanhPhan": false
+  },
+  {
+    "id": "r:8",
+    "ten": "Nhịp Ngày",
+    "hang": "Nhip Ngay",
+    "phienBan": "0.1.0",
+    "kb": 812000,
+    "ngay": "2026-12-26",
+    "canhBao": null,
+    "khongGo": "Nhịp Ngày đang chạy nên không tự gỡ được. Hãy thoát Nhịp Ngày trước, rồi gỡ trong Cài đặt của Windows, mục Ứng dụng đã cài.",
+    "thanhPhan": false
+  },
+  {
+    "id": "r:9",
+    "ten": "OBS Studio",
+    "hang": "OBS Project",
+    "phienBan": "32.2.2",
+    "kb": null,
+    "ngay": "2026-09-23",
+    "canhBao": null,
+    "khongGo": null,
+    "thanhPhan": false
+  }
+]

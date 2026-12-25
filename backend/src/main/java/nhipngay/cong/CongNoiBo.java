@@ -115,6 +115,8 @@ public final class CongNoiBo implements AutoCloseable {
 
     private void nhan(HttpExchange x) throws IOException {
         try (x) {
+            // chưa đọc hết thân yêu cầu thì HttpServer cắt cả kết nối, lệnh gửi ngay sau trên kết nối đó bị rơi
+            if (!x.getRequestMethod().equals("POST")) x.getRequestBody().readNBytes(1);
             String duong = x.getRequestURI().getPath();
             if (!("127.0.0.1:" + cong()).equals(x.getRequestHeaders().getFirst("Host"))) tra(x, 403, "text/plain", new byte[0]);
             else if (duong.equals("/vao")) vao(x);
@@ -153,6 +155,8 @@ public final class CongNoiBo implements AutoCloseable {
             traLoi(x, 404, "Không có lệnh " + ten);
             return;
         }
+        // nhận tệp có thể dừng giữa chừng, nên báo trước là kết nối này sẽ đóng
+        if (lenhNhan.containsKey(ten)) x.getResponseHeaders().set("Connection", "close");
         try {
             if (x.getRequestMethod().equals("GET") && lenhTep.containsKey(ten)) {
                 Tep t = lenhTep.get(ten).chay(Tep.thamSo(x));
@@ -199,6 +203,7 @@ public final class CongNoiBo implements AutoCloseable {
             tra(x, 404, "text/plain", new byte[0]);
             return;
         }
+        ChinhSachGoi.dat(x.getResponseHeaders(), duong, cong());
         if (duong.startsWith("/tai-len/")) {
             Path p = taiLen == null ? null : taiLen.resolve(duong.substring(9)).normalize();
             if (p != null && p.startsWith(taiLen) && Files.isRegularFile(p)) Tep.tuDia(p).gui(x);

@@ -28,8 +28,17 @@ function nhanTin(s) {
   hen = setTimeout(() => (tin.value = ''), Math.max(2600, s.length * 60))
 }
 
-taiNhac().catch((e) => nhanTin(e.message))
-nhanThamSo('bao-thuc', ({ tab }) => ['bt', 'nn'].includes(tab) && doiTab(tab))
+const nhacGui = ref('')
+const layNhac = () => taiNhac().catch((e) => nhanTin(e.message))
+layNhac()
+nhanThamSo('bao-thuc', async ({ tab, nhac }) => {
+  if (['bt', 'nn'].includes(tab)) doiTab(tab)
+  if (!nhac) return
+  doiTab('bt')
+  await layNhac()
+  nhacGui.value = nhac
+  nhanTin('Đã thêm nhạc. Chọn giờ rồi bấm lưu.')
+})
 
 function doiTab(v) {
   k.value = v
@@ -81,7 +90,14 @@ function xoa(x) {
           <button :class="{ on: k === 'bt' }" @click="doiTab('bt')">Báo thức</button>
           <button :class="{ on: k === 'nn' }" @click="doiTab('nn')">Nhắc nhở</button>
         </div>
-        <FormHenGio :k="k" :dang-sua="dangSua" @luu="luu" @huy="idSua = null" @nhan-tin="nhanTin" />
+        <FormHenGio
+          :k="k"
+          :dang-sua="dangSua"
+          :nhac="nhacGui"
+          @luu="luu"
+          @huy="idSua = null"
+          @nhan-tin="nhanTin"
+        />
         <label v-if="k === 'nn'" class="r2">
           <span>Nhắc trước mỗi lịch</span>
           <select :value="cauHinh.thongBao.truoc" @change="ghi('thongBao', { truoc: +$event.target.value })">

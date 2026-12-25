@@ -1,0 +1,57 @@
+[
+  {
+    "id": "s:1",
+    "ten": "Spotify - Music and Podcasts",
+    "hang": "Spotify AB",
+    "phienBan": "1.2.80.0",
+    "kb": 471040,
+    "ngay": "2026-12-02",
+    "canhBao": null,
+    "khongGo": null,
+    "thanhPhan": false
+  },
+  {
+    "id": "s:2",
+    "ten": "Paint",
+    "hang": "Microsoft Corporation",
+    "phienBan": "11.2609.441.0",
+    "kb": 447488,
+    "ngay": "2026-11-18",
+    "canhBao": null,
+    "khongGo": null,
+    "thanhPhan": false
+  },
+  {
+    "id": "s:3",
+    "ten": "Windows Calculator",
+    "hang": "Microsoft Corporation",
+    "phienBan": "11.2607.0.0",
+    "kb": 18432,
+    "ngay": "2026-09-01",
+    "canhBao": null,
+    "khongGo": null,
+    "thanhPhan": false
+  },
+  {
+    "id": "s:4",
+    "ten": "HEIF Image Extension",
+    "hang": "Microsoft Corporation",
+    "phienBan": "1.2.70.0",
+    "kb": 15360,
+    "ngay": "2026-11-29",
+    "canhBao": "Đây là một phần của Windows. Chỉ gỡ khi bạn biết chắc mình không cần.",
+    "khongGo": null,
+    "thanhPhan": true
+  },
+  {
+    "id": "s:5",
+    "ten": "WinAppRuntime.Main.1.8",
+    "hang": "Microsoft Corp.",
+    "phienBan": "8000.994.2142.0",
+    "kb": 400,
+    "ngay": "2026-10-13",
+    "canhBao": "Đây là thư viện mà ứng dụng khác cần để chạy. Gỡ rồi một số ứng dụng và trò chơi có thể không mở được.",
+    "khongGo": null,
+    "thanhPhan": true
+  }
+]

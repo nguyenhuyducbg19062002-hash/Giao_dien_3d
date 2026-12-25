@@ -20,4 +20,5 @@ export const TRANG = {
   'bang-thong-bao': () => import('@/tinh-nang/bao-thuc/BangThongBao.vue'),
   nhac: () => import('@/tinh-nang/nhac/Nhac.vue'),
   terminal: () => import('@/tinh-nang/terminal/Terminal.vue'),
+  'cai-ung-dung': () => import('@/tinh-nang/cai-ung-dung/CaiUngDung.vue'),
 }

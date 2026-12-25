@@ -11,6 +11,7 @@ export const MAC_DINH = {
     bienThe: { nobara: 'dusk', katana: '0', sukuna: 'crimson' },
     chay: true,
     tuDoi: 0,
+    lanDoi: 0,
   },
   boCuc: {
     dock: 'duoi',

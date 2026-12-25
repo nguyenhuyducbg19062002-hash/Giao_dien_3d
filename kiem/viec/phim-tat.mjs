@@ -7,6 +7,7 @@ const ESC = '27'
 function bam(phim, nghi = 0) {
   const ra = execFileSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', join(goc, 'kiem/phim.ps1'), '-Bai', phim, '-Nghi', String(nghi)], { encoding: 'utf8' })
   const d = JSON.parse(ra.slice(ra.indexOf('{')))
+  dung(!/LockApp|Lock Screen/i.test(d.truoc?.tienTrinh + ' ' + d.truoc?.ten), 'máy đang khóa màn hình, chưa thử phím tắt được')
   dung(d.ban === undefined, `có người đang dùng máy (${d.ban} giây trước), chưa thử phím tắt được`)
   return d
 }
@@ -48,9 +49,10 @@ export default {
     await app.trang('lich')
     await ngu(2000)
     const d = bam([WIN, 37].join(','))
-    const rong = d.sau.cho[2] - d.sau.cho[0]
-    dung(d.sau.pid === d.truoc.pid && Math.abs(rong - 960) < 40 && d.sau.cho[0] < 20, 'chưa chia nửa trái: ' + d.sau.cho)
-    dung(d.sau.cho[1] >= 25 && d.sau.cho[3] <= 1000, 'cửa sổ chia bị thanh che: ' + d.sau.cho)
+    const cho = d.goc.cho
+    const rong = cho[2] - cho[0]
+    dung(Math.abs(rong - 960) < 40 && cho[0] < 20, `chưa chia nửa trái: ${d.truoc.cho} -> ${cho}`)
+    dung(cho[1] >= 25 && cho[3] <= 1000, 'cửa sổ chia bị thanh che: ' + cho)
     bam(ESC)
   },
 

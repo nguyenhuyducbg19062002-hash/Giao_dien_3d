@@ -27,7 +27,7 @@ async function phatDuoc(tep) {
 async function themMot(tep) {
   if (tep.size > TOI_DA) throw new Error(`${tep.name} quá lớn, tối đa 80 MB`)
   if (!(await phatDuoc(tep))) throw new Error(`Không phát được ${tep.name}. Hãy thử tệp MP3, WAV hoặc OGG.`)
-  return guiTep('nhac/them?ten=' + encodeURIComponent(tep.name), tep)
+  return guiTep('nhac/them', { ten: tep.name }, tep)
 }
 
 /** Thêm lần lượt; tệp lỗi không chặn tệp khác. Trả về { them: [...], loi: [câu lỗi] }. */

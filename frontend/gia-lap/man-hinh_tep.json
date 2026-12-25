@@ -1,0 +1,23 @@
+[
+  {
+    "ten": "Google Chrome",
+    "duong": "C:\\Users\\Public\\Desktop\\Google Chrome.lnk",
+    "thuMuc": false,
+    "hinh": "layout-grid",
+    "sua": 1
+  },
+  {
+    "ten": "Game",
+    "duong": "C:\\Users\\Minh\\Desktop\\Game",
+    "thuMuc": true,
+    "hinh": "folder",
+    "sua": 1
+  },
+  {
+    "ten": "Việc cần làm.txt",
+    "duong": "C:\\Users\\Minh\\Desktop\\Việc cần làm.txt",
+    "thuMuc": false,
+    "hinh": "file-text",
+    "sua": 1
+  }
+]

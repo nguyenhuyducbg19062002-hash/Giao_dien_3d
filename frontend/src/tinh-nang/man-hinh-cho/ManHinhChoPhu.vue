@@ -1,1 +1,5 @@
-<template><p>Đang chuyển phần này</p></template>
+<script setup>
+import NenCho from './NenCho.vue'
+</script>
+
+<template><NenCho /></template>

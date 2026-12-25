@@ -14,8 +14,7 @@ Add-Type -Namespace P -Name W -MemberDefinition @'
 [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetClassName(System.IntPtr h, System.Text.StringBuilder s, int n);
 [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowText(System.IntPtr h, System.Text.StringBuilder s, int n);
 '@
-function Xem {
-  $h = [P.W]::GetForegroundWindow()
+function Xem([IntPtr]$h = [P.W]::GetForegroundWindow()) {
   $c = New-Object Text.StringBuilder 200; [void][P.W]::GetClassName($h, $c, 200)
   $t = New-Object Text.StringBuilder 200; [void][P.W]::GetWindowText($h, $t, 200)
   $r = New-Object P.W+R; [void][P.W]::GetWindowRect($h, [ref]$r)
@@ -34,4 +33,5 @@ if ($Nghi -gt 0 -and $giay -lt $Nghi) { '{"ban":' + [int]$giay + '}'; exit }
 $truoc = Xem
 if ($Bai) { Bam ($Bai.Split(',') | ForEach-Object { [int]$_ }) }
 Start-Sleep -Milliseconds 1500
-@{ truoc = $truoc; sau = (Xem) } | ConvertTo-Json -Depth 4 -Compress
+# goc: cửa sổ lúc đầu, vì sau khi chia thì bảng gợi ý của Windows nhảy lên trước
+@{ truoc = $truoc; sau = (Xem); goc = (Xem ([IntPtr]$truoc.tay)) } | ConvertTo-Json -Depth 4 -Compress

@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import java.io.InputStream;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import nhipngay.cong.CongNoiBo;
 import nhipngay.cong.CongNoiBo.YeuCauSai;
@@ -24,6 +25,7 @@ public final class HenGioApi {
 
     public void dangKy(CongNoiBo cong) {
         cong.dangKyNhan("nhac/them", (t, than) -> them(t.get("ten"), than));
+        cong.dangKy("POST nhac/tu-may", v -> tuMay(v.getAsJsonObject().get("duong").getAsString()));
         cong.dangKy("GET nhac", v -> {
             JsonArray a = new JsonArray();
             nhac.tatCa().forEach(a::add);
@@ -51,6 +53,14 @@ public final class HenGioApi {
             o.addProperty("luc", luc);
             return o;
         });
+    }
+
+    private JsonElement tuMay(String duong) throws Exception {
+        Path p = Path.of(duong);
+        if (!p.isAbsolute() || !Files.isRegularFile(p)) throw new YeuCauSai("Không thấy tệp nhạc này");
+        try (InputStream vao = Files.newInputStream(p)) {
+            return them(p.getFileName().toString(), vao);
+        }
     }
 
     private JsonElement them(String ten, InputStream than) throws Exception {

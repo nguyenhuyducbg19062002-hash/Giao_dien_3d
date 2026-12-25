@@ -1,0 +1,63 @@
+{
+  "duong": "C:\\Users\\Minh\\Pictures",
+  "cha": "C:\\Users\\Minh",
+  "catBot": false,
+  "muc": [
+    {
+      "ten": "Chụp màn hình",
+      "duong": "C:\\Users\\Minh\\Pictures\\Chụp màn hình",
+      "thuMuc": true,
+      "co": 0,
+      "sua": 1798200000000
+    },
+    {
+      "ten": "Kiếm sĩ.jpg",
+      "duong": "C:\\Users\\Minh\\Pictures\\Kiếm sĩ.jpg",
+      "thuMuc": false,
+      "co": 3400000,
+      "sua": 1798200000000
+    },
+    {
+      "ten": "Hoàng hôn.jpg",
+      "duong": "C:\\Users\\Minh\\Pictures\\Hoàng hôn.jpg",
+      "thuMuc": false,
+      "co": 5600000,
+      "sua": 1798200000000
+    },
+    {
+      "ten": "Tập thân trên.mp4",
+      "duong": "C:\\Users\\Minh\\Pictures\\Tập thân trên.mp4",
+      "thuMuc": false,
+      "co": 312000000,
+      "sua": 1798200000000
+    },
+    {
+      "ten": "Nhạc tập gym.mp3",
+      "duong": "C:\\Users\\Minh\\Pictures\\Nhạc tập gym.mp3",
+      "thuMuc": false,
+      "co": 8700000,
+      "sua": 1798200000000
+    },
+    {
+      "ten": "Kế hoạch tháng 1.docx",
+      "duong": "C:\\Users\\Minh\\Pictures\\Kế hoạch tháng 1.docx",
+      "thuMuc": false,
+      "co": 300000,
+      "sua": 1798200000000
+    },
+    {
+      "ten": "ChromeSetup.exe",
+      "duong": "C:\\Users\\Minh\\Pictures\\ChromeSetup.exe",
+      "thuMuc": false,
+      "co": 96000000,
+      "sua": 1798200000000
+    },
+    {
+      "ten": "Ghi chú.txt",
+      "duong": "C:\\Users\\Minh\\Pictures\\Ghi chú.txt",
+      "thuMuc": false,
+      "co": 120,
+      "sua": 1798200000000
+    }
+  ]
+}

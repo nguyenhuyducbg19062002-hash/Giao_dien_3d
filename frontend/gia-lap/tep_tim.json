@@ -1,0 +1,19 @@
+{
+  "muc": [
+    {
+      "ten": "Kiếm sĩ.jpg",
+      "duong": "C:\\Users\\Minh\\Pictures\\Kiếm sĩ.jpg",
+      "thuMuc": false,
+      "co": 3400000,
+      "sua": 1798200000000
+    },
+    {
+      "ten": "Hoàng hôn.jpg",
+      "duong": "C:\\Users\\Minh\\Pictures\\Hoàng hôn.jpg",
+      "thuMuc": false,
+      "co": 5600000,
+      "sua": 1798200000000
+    }
+  ],
+  "catBot": false
+}

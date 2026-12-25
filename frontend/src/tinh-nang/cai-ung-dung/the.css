@@ -1,0 +1,103 @@
+/* Khung chung của bốn thẻ và một dòng ứng dụng. */
+.khung {
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+}
+.dau {
+  padding: 18px 24px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.dau h1 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-right: auto;
+}
+.o-tim {
+  flex: 1 1 100%;
+  display: flex;
+  gap: 10px;
+}
+.o-tim input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: 99px;
+  background: var(--field);
+  padding: 11px 18px;
+  user-select: text;
+}
+.o-tim input::placeholder {
+  color: var(--soft);
+}
+.dau > p {
+  flex: 1 1 100%;
+}
+.mo {
+  color: var(--soft);
+  font-size: 13.5px;
+}
+.ds {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 24px 24px;
+  margin: 0;
+  list-style: none;
+  scrollbar-width: thin;
+}
+.dong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 9px 12px;
+  border-radius: 18px;
+}
+.dong:hover,
+.dong.mo-hoi {
+  background: var(--field);
+}
+.dong .ten {
+  flex: 1;
+  min-width: 0;
+}
+.dong .ten > * {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.dong b {
+  font-weight: 800;
+}
+.dong .sec {
+  padding: 7px 16px;
+  background: var(--field);
+}
+.dong:hover .sec,
+.dong.mo-hoi .sec {
+  background: var(--dac);
+}
+.dong .sec:hover {
+  background: var(--acc);
+  color: var(--at);
+}
+.dong .sec:disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+.trong {
+  padding: 40px 12px;
+  text-align: center;
+  color: var(--soft);
+}
+@media (max-width: 700px) {
+  .dau {
+    padding: 14px 16px 10px;
+  }
+  .ds {
+    padding: 0 8px 16px;
+  }
+}

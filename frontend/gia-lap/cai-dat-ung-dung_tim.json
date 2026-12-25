@@ -1,0 +1,42 @@
+{
+  "goi": [
+    {
+      "id": "winget:VideoLAN.VLC",
+      "ten": "VLC media player",
+      "hang": "VideoLAN",
+      "ma": "VideoLAN.VLC",
+      "phienBan": "3.0.24",
+      "moi": "",
+      "nguon": "winget"
+    },
+    {
+      "id": "msstore:XPDM1ZW6815MQM",
+      "ten": "VLC",
+      "hang": "",
+      "ma": "XPDM1ZW6815MQM",
+      "phienBan": "",
+      "moi": "",
+      "nguon": "msstore"
+    },
+    {
+      "id": "winget:Tencent.WeixinDevTools",
+      "ten": "微信开发者工具",
+      "hang": "Tencent",
+      "ma": "Tencent.WeixinDevTools",
+      "phienBan": "2.02.2612010",
+      "moi": "",
+      "nguon": "winget"
+    },
+    {
+      "id": "winget:CrySer66.JellyfinVlcBridge",
+      "ten": "Jellyfin VLC Bridge",
+      "hang": "CrySer66",
+      "ma": "CrySer66.JellyfinVlcBridge",
+      "phienBan": "1.24.1",
+      "moi": "",
+      "nguon": "winget"
+    }
+  ],
+  "canDongY": [],
+  "loi": []
+}

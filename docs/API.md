@@ -101,3 +101,12 @@ GET cap-nhat/tim → `[{ten, duong, phienBan}]` trong Tải xuống và Màn hì
 - `cauHinh.nhac`: `[{ma: 'playlist/<22 ký tự>', ten}]`.
 - Tin `hoi-tham` {số}: trang mới mở đáp `POST cua-so/san-sang {so}`, không đáp thì bị tải lại (`CanhTrang`).
 - Tin `sap-dong`: cửa sổ sắp đóng, `api.js` đổi thành sự kiện `pagehide` để nơi gom chữ lưu nốt.
+- `POST nhac/tu-may {duong}` trả `{id, ten}`; cửa sổ Tệp dùng rồi mở báo thức với `{nhac: id}`. Mở giao diện từ Tệp: `{taiLen: đường dẫn}`.
+- `GET man-hinh/tep` và tin `man-hinh-tep`: `[{ten, duong, thuMuc, hinh, sua}]`, tệp thật trên Màn hình.
+- Giao diện web tải lên chạy trong khung cách ly, chính sách ở `ChinhSachGoi`: chỉ đọc tệp của chính nó, không ra mạng.
+
+## Tệp, cài và gỡ ứng dụng (`TepApi`, `ManHinhTepApi`, `CaiDatUngDungApi`)
+Các lệnh đã đăng ký: `GET tep/goc`, `GET tep/gan-day`, `GET tep/viec`, `GET tep/chu`, `tệp tep/noi-dung`, `tệp tep/anh-nho`, `POST `, `GET man-hinh/tep`.
+
+- `tep/mo` có thể trả `canXacNhan` khi tệp là chương trình; gửi lại kèm `xacNhan: true`.
+- Cài và gỡ chỉ nhận id do Java phát ra trong lần liệt kê hoặc tìm; `cai`, `cap-nhat` phải kèm `dongY: true`. Tiến độ gửi qua tin `cai-ung-dung`.

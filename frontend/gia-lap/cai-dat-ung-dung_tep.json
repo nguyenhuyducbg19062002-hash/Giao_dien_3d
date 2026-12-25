@@ -1,0 +1,23 @@
+{
+  "thuMuc": "D:\\Tải xuống",
+  "tep": [
+    {
+      "ten": "ZaloSetup-26.12.1.exe",
+      "duong": "D:\\Tải xuống\\ZaloSetup-26.12.1.exe",
+      "kb": 118000,
+      "ngay": "2026-12-25"
+    },
+    {
+      "ten": "phan-mem-la.exe",
+      "duong": "D:\\Tải xuống\\phan-mem-la.exe",
+      "kb": 2300,
+      "ngay": "2026-12-20"
+    },
+    {
+      "ten": "node-v24.22.3-x64.msi",
+      "duong": "D:\\Tải xuống\\node-v24.22.3-x64.msi",
+      "kb": 31000,
+      "ngay": "2026-12-11"
+    }
+  ]
+}

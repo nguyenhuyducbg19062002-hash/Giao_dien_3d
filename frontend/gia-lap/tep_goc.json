@@ -1,0 +1,66 @@
+[
+  {
+    "id": "man",
+    "ten": "Màn hình",
+    "hinh": "monitor",
+    "duong": "C:\\Users\\Minh\\Desktop",
+    "trong": -1,
+    "tong": -1
+  },
+  {
+    "id": "tai",
+    "ten": "Tải xuống",
+    "hinh": "download",
+    "duong": "C:\\Users\\Minh\\Downloads",
+    "trong": -1,
+    "tong": -1
+  },
+  {
+    "id": "lieu",
+    "ten": "Tài liệu",
+    "hinh": "file-text",
+    "duong": "C:\\Users\\Minh\\Documents",
+    "trong": -1,
+    "tong": -1
+  },
+  {
+    "id": "anh",
+    "ten": "Ảnh",
+    "hinh": "image",
+    "duong": "C:\\Users\\Minh\\Pictures",
+    "trong": -1,
+    "tong": -1
+  },
+  {
+    "id": "vid",
+    "ten": "Video",
+    "hinh": "film",
+    "duong": "C:\\Users\\Minh\\Videos",
+    "trong": -1,
+    "tong": -1
+  },
+  {
+    "id": "nhac",
+    "ten": "Nhạc",
+    "hinh": "music",
+    "duong": "C:\\Users\\Minh\\Music",
+    "trong": -1,
+    "tong": -1
+  },
+  {
+    "id": "o-c",
+    "ten": "Ổ C:",
+    "hinh": "hard-drive",
+    "duong": "C:\\",
+    "trong": 165000000000,
+    "tong": 476000000000
+  },
+  {
+    "id": "rac",
+    "ten": "Thùng rác",
+    "hinh": "trash-2",
+    "duong": "rac",
+    "trong": -1,
+    "tong": -1
+  }
+]

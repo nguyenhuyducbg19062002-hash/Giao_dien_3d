@@ -10,6 +10,8 @@ import { nhacCuaBan } from './nhac.js'
 const props = defineProps({
   k: { type: String, required: true },
   dangSua: { type: Object, default: null },
+  /** id bản nhạc vừa gửi sang từ cửa sổ Tệp */
+  nhac: { type: String, default: '' },
 })
 const emit = defineEmits(['luu', 'huy', 'nhan-tin'])
 
@@ -38,6 +40,12 @@ function lamMoi() {
   if (!CHUONG[f.value.am] && !nhacCuaBan.value.some((n) => n.id === f.value.am)) f.value.am = 'nhe'
 }
 watch(() => [props.k, props.dangSua?.id], lamMoi, { immediate: true })
+
+watch(
+  () => props.nhac && nhacCuaBan.value.some((n) => n.id === props.nhac),
+  (co) => co && (f.value.am = props.nhac),
+  { immediate: true },
+)
 
 function luu() {
   const { muc, loi } = taoMuc(f.value, props.k, props.dangSua?.id ?? crypto.randomUUID(), Date.now())

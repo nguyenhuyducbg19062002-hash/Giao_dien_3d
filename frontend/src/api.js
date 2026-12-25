@@ -18,10 +18,10 @@ export const gui = (ten, than = {}) => goi('POST', ten, than)
 export const luu = (khoa, giaTri) => goi('PUT', 'cau-hinh', { khoa, giaTri })
 
 /** Gửi nguyên tệp theo dòng, không dồn vào bộ nhớ. */
-export async function guiTep(ten, tep) {
-  const r = await fetch('/api/' + ten, { method: 'POST', body: tep })
+export async function guiTep(ten, thamSo, tep) {
+  const r = await fetch(`/api/${ten}?${new URLSearchParams(thamSo)}`, { method: 'POST', body: tep })
   const d = await r.json()
-  if (!r.ok) throw new LoiJava(d?.loi || 'Không gọi được ' + ten)
+  if (!r.ok) throw new LoiJava(d?.loi || 'Không gửi được tệp')
   return d
 }
 
