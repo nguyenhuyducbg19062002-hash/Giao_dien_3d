@@ -1,0 +1,2 @@
+#!/bin/sh
+exec node cong-cu/so-do.mjs --commit

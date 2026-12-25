@@ -60,6 +60,11 @@ Mỗi giai đoạn dùng được ngay, có video chạy thật.
 3. **Hệ thống:** ứng dụng thật, tệp thật (xóa thì vào Thùng rác), độ sáng, âm lượng, pin, mạng, ứng dụng chạy ngầm, nguồn, bộ ứng dụng chia màn hình.
 4. **Lịch và âm thanh:** lịch theo giờ, bài tập, báo thức, nhắc nhở, nhạc báo thức, Spotify, terminal.
 
+### Lịch: kéo thả khoảng thời gian (mẫu: `mau-thiet-ke-3/lich.html`)
+- Kéo trên khoảng trống (xuôi hoặc ngược) tạo lịch đúng khoảng giờ đó, con trỏ vào sẵn ô tên. Bấm một cái tạo lịch 60 phút.
+- Kéo mép trên / mép dưới đổi giờ bắt đầu / kết thúc; kéo thân để dời giờ, ở chế độ tuần dời được sang ngày khác.
+- Bước 15 phút, ngắn nhất 15 phút, hiện giờ và độ dài khi đang kéo, tự cuộn ở mép, Escape để hủy.
+
 ## 5. Tiết kiệm máy
 
 - Dừng vẽ khi bị che kín, khi chơi game toàn màn hình, khi khóa máy. Dùng pin thì giảm số hình mỗi giây.
