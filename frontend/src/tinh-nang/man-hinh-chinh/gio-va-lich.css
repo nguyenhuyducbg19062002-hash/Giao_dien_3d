@@ -1,0 +1,112 @@
+.gio-lich {
+  position: absolute;
+  right: 34px;
+  top: 48px;
+  width: 286px;
+  color: var(--wt);
+  text-shadow: var(--ws);
+  text-align: center;
+}
+.cung {
+  position: relative;
+  height: 74px;
+  margin: 0 10px;
+}
+.cung svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.cung path {
+  fill: none;
+  stroke: var(--wt);
+  stroke-opacity: 0.75;
+  stroke-width: 2.5;
+  stroke-dasharray: 1 8;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.bead,
+.sun {
+  position: absolute;
+  border-radius: 50%;
+}
+.bead {
+  width: 13px;
+  height: 13px;
+  margin: -6.5px;
+  border: 2.5px solid #fff;
+  box-shadow: 0 0 5px #120e2e60;
+}
+.sun {
+  width: 24px;
+  height: 24px;
+  margin: -12px;
+  background: #ffc24a;
+  box-shadow:
+    0 0 0 5px #ffc24a4d,
+    0 0 24px 8px #ffc24a90;
+}
+.ck {
+  font-size: 64px;
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-top: -24px;
+}
+[data-ink='1'] .ck {
+  font-weight: 500;
+}
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 16px;
+}
+li button {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  align-items: center;
+  padding: 5px 0;
+  text-align: left;
+  text-shadow: inherit;
+}
+li b {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+li span {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #2b2a4c;
+}
+li .i {
+  width: 16px;
+  height: 16px;
+}
+.het button {
+  justify-content: center;
+}
+[data-dock='phai'] .gio-lich {
+  right: 116px;
+}
+[data-wid='trai'] .gio-lich {
+  right: auto;
+  left: 34px;
+}
+[data-wid='trai'][data-dock='trai'] .gio-lich {
+  left: 116px;
+}
+[data-wid='giua'] .gio-lich {
+  right: auto;
+  left: 50%;
+  translate: -50% 0;
+}

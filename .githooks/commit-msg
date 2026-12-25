@@ -1,0 +1,2 @@
+#!/bin/sh
+exec node cong-cu/bai-hoc.mjs "$1"

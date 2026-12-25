@@ -1,0 +1,23 @@
+/* Mỗi cửa sổ một trang. Tên trùng với cuaso/Trang.java và QuanLyCuaSo. */
+export const TRANG = {
+  nen: () => import('./TrangNen.vue'),
+  'nen-phu': () => import('./TrangNenPhu.vue'),
+  dock: () => import('./TrangDock.vue'),
+  'thanh-tren': () => import('@/tinh-nang/thanh/ThanhTren.vue'),
+  kho: () => import('@/tinh-nang/kho-ung-dung/KhoUngDung.vue'),
+  menu: () => import('@/tinh-nang/menu/MenuChinh.vue'),
+  'cai-dat': () => import('@/tinh-nang/cai-dat/CaiDat.vue'),
+  chia: () => import('@/tinh-nang/chia/ChiaManHinh.vue'),
+  'giao-dien': () => import('@/tinh-nang/giao-dien/CuaSoGiaoDien.vue'),
+  cho: () => import('@/tinh-nang/man-hinh-cho/ManHinhCho.vue'),
+  'cho-phu': () => import('@/tinh-nang/man-hinh-cho/ManHinhChoPhu.vue'),
+  khay: () => import('@/tinh-nang/khay/Khay.vue'),
+  lich: () => import('@/tinh-nang/lich/Lich.vue'),
+  tep: () => import('@/tinh-nang/tep/Tep.vue'),
+  'bao-thuc': () => import('@/tinh-nang/bao-thuc/BaoThuc.vue'),
+  chuong: () => import('@/tinh-nang/bao-thuc/Chuong.vue'),
+  'thong-bao': () => import('@/tinh-nang/bao-thuc/ThongBaoNoi.vue'),
+  'bang-thong-bao': () => import('@/tinh-nang/bao-thuc/BangThongBao.vue'),
+  nhac: () => import('@/tinh-nang/nhac/Nhac.vue'),
+  terminal: () => import('@/tinh-nang/terminal/Terminal.vue'),
+}

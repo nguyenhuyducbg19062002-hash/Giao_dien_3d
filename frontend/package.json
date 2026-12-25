@@ -1,0 +1,28 @@
+{
+  "name": "nhip-ngay",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run lint && vitest run && vite build",
+    "lint": "eslint . --max-warnings 0 && prettier --check src",
+    "format": "prettier --write src",
+    "test": "vitest run",
+    "gia-lap": "vite --config gia-lap/vite.config.js"
+  },
+  "dependencies": {
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,95 @@
+# Hợp đồng giữa Vue và Java
+
+Gọi qua `frontend/src/api.js`. Lỗi trả `{ loi: 'câu tiếng Việt hiện được cho người dùng' }`. Cấu hình: `cauHinh`, `dat()` ở `chung/cau-hinh.js`; khóa và mặc định ở `MAC_DINH`, danh sách cho phép ở `CauHinhApi.KHOA`.
+
+## Cửa sổ (`CuaSoApi`, `CheDoApi`: đã có)
+| Lệnh | Vào | Ra |
+|---|---|---|
+| POST cua-so/mo | `{ten, thamSo}` | trang nhận `nghe('mo', thamSo)` |
+| POST cua-so/dong | `{ten}` | bảng và chuông nhận `nghe('an')` |
+| POST man-hinh-cho | | mở trang `cho` (chính) và `cho-phu` |
+| POST mo-lien-ket | `{url}` | https, ms-settings, spotify |
+| GET che-do | | `{nhipNgay, tuChay, dangKyTuChay, phienBan}` |
+| POST che-do | `{nhipNgay}` | |
+| POST tu-chay | `{bat}` | |
+| POST thoat | | |
+
+Cửa sổ ứng dụng vừa mở lần đầu cũng nhận `mo` qua `GET cua-so/tham-so?ten=` (dùng `nhanThamSo(ten, ham)` ở `chung/tham-so.js`).
+
+## Ứng dụng (`UngDungApi`)
+| Lệnh | Vào | Ra |
+|---|---|---|
+| GET ung-dung | | `[{id: 'w:<AppUserModelID>', ten, nhom}]` |
+| POST ung-dung/mo | `{id}` | |
+| GET dang-mo | | `[{tay, ten, ungDung: 'w:...' hoặc null, nhom, dangDung, thuNho}]` |
+| POST dang-mo | `{tay, viec: 'hien' / 'thu' / 'dong'}` | |
+| tệp anh/ung-dung?id= | | PNG |
+| tệp anh/cua-so?tay= | | PNG |
+| POST chia/xep | `{o: [{ungDung hoặc tay, x, y, w, h}]}` phần của vùng làm việc, 0 đến 1 | mở ứng dụng nếu chưa mở rồi xếp chỗ |
+
+Tin báo: `dang-mo` (cùng dạng GET dang-mo) khi danh sách đổi.
+
+## Hệ thống (`HeThongApi`)
+| Lệnh | Vào | Ra |
+|---|---|---|
+| GET trang-thai-may | | `{mang: 'day' / 'wifi' / 'khong', tenMang, amLuong, tatTieng, thietBiAm, pin, dangSac}` |
+| POST am-luong | `{muc}` hoặc `{tatTieng}` | |
+| GET am-luong/ung-dung | | `[{id, ten, muc, tatTieng}]` |
+| POST am-luong/ung-dung | `{id, muc}` hoặc `{id, tatTieng}` | |
+| GET do-sang | | `[{id, ten, muc}]` |
+| POST do-sang | `{id, muc}` | |
+| GET chay-ngam | | `[{id, ten, moTa, mb, heThong, canhBao}]` |
+| POST chay-ngam/tat | `{id}` | |
+| POST nguon | `{viec: 'khoa' / 'dang-xuat' / 'ngu' / 'ngu-dong' / 'khoi-dong-lai' / 'tat'}` | |
+| POST anh-sang-dem | `{bat}` | |
+
+Tin báo: `trang-thai-may`.
+
+## Tệp (`TepApi`)
+| Lệnh | Vào | Ra |
+|---|---|---|
+| GET tep/goc | | `[{id, ten, hinh, duong}]` thư mục nhanh và ổ đĩa |
+| POST tep/xem | `{duong}`, `duong: 'rac'` là Thùng rác | `{duong, cha, muc: [{ten, duong, thuMuc, co, sua}]}` |
+| POST tep/tim | `{duong, chu}` | `{muc}` |
+| GET tep/gan-day | | `[{ten, duong, sua}]` |
+| POST tep/mo, tep/hien-trong-explorer | `{duong}` | |
+| POST tep/xoa | `{duong: [...]}` | vào Thùng rác |
+| POST tep/khoi-phuc | `{duong: [...]}` | |
+| POST tep/doi-ten | `{duong, ten}` | |
+| POST tep/thu-muc-moi | `{duong, ten}` | |
+| POST tep/chep, tep/chuyen | `{tu: [...], den}` | trùng tên thì thêm (2) |
+| tệp tep/noi-dung?duong=, tep/anh-nho?duong= | | |
+
+## Tải lên (`TaiLenApi`)
+| Lệnh | Vào | Ra |
+|---|---|---|
+| nhận tai-len/tep?id=&ten= | dữ liệu thô | lưu vào `/tai-len/<id>/<ten>` |
+| POST tai-len/tu-may | `{duong}` tệp hoặc thư mục trên máy | `{id, tep: [...]}` |
+| POST tai-len/xoa | `{id}` | |
+
+## Hẹn giờ (`HenGioApi`)
+| Lệnh | Vào | Ra |
+|---|---|---|
+| nhận nhac/them?ten= | dữ liệu thô | `{id, ten}` |
+| GET nhac | | `[{id, ten}]` |
+| POST nhac/xoa | `{id}` | |
+| tệp nhac/nghe?id= | | hỗ trợ tua |
+| POST chuong/tat, chuong/hoan | `{id}` | |
+
+Tin báo tới trang `chuong`, `thong-bao`: `mo` kèm nội dung.
+
+## Terminal, nhạc (`TerminalApi`, `PhuongTienApi`)
+| Lệnh | Vào | Ra |
+|---|---|---|
+| POST terminal/chay | `{lenh}` | `{id}` |
+| POST terminal/dung | | |
+| GET terminal | | `{thuMuc, nhanh, dangChay}` |
+| GET phuong-tien | | `{dangMo, dangPhat, baiHat, ngheSi}` |
+| POST phuong-tien | `{viec: 'phat' / 'truoc' / 'sau' / 'mo'}` hoặc `{lienKet}` | |
+
+Tin báo: `terminal` `{id, chu}` hoặc `{id, xong: mã, thuMuc, nhanh}`; `phuong-tien`.
+
+## Cập nhật (`CapNhatApi`)
+| Lệnh | Vào | Ra |
+|---|---|---|
+| POST cap-nhat | `{duong}` tệp NhipNgay-Setup-*.exe | `{phienBan}`, app tự tắt và cài |

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "w:Chrome",
+    "ten": "Google Chrome",
+    "nhom": "Làm việc"
+  },
+  {
+    "id": "w:VSCode",
+    "ten": "Visual Studio Code",
+    "nhom": "Làm việc"
+  },
+  {
+    "id": "w:Zalo",
+    "ten": "Zalo",
+    "nhom": "Liên lạc"
+  },
+  {
+    "id": "w:Spotify",
+    "ten": "Spotify",
+    "nhom": "Giải trí"
+  },
+  {
+    "id": "w:Notepad",
+    "ten": "Notepad",
+    "nhom": "Khác"
+  }
+]
