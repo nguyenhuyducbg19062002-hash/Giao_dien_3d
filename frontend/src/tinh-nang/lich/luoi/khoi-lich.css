@@ -1,0 +1,238 @@
+.khoi {
+  --le: 5px;
+  position: absolute;
+  overflow: hidden;
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  padding: 9px 12px 9px 10px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--c) var(--mix), var(--base));
+  cursor: grab;
+  touch-action: none;
+  line-height: 1.25;
+  transition: box-shadow 0.18s var(--ease);
+}
+.khoi:hover {
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--c) 32%, #0000);
+}
+.khoi:focus-visible {
+  outline-offset: -3px;
+}
+.khoi.chon {
+  background: var(--base);
+  box-shadow:
+    0 0 0 3px var(--c),
+    0 10px 26px color-mix(in srgb, var(--c) 38%, #0000);
+  z-index: 4;
+}
+.chu {
+  min-width: 0;
+  flex: 1;
+}
+b {
+  display: block;
+  font-weight: 800;
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+small {
+  display: block;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nho {
+  align-items: center;
+  padding-block: 0;
+  border-radius: 13px;
+}
+.nho .dau {
+  width: 22px;
+  height: 22px;
+}
+.nho .dau :deep(.i) {
+  width: 13px;
+  height: 13px;
+}
+.nho .chu {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.hep {
+  padding: 7px 8px;
+  border-radius: 16px;
+}
+.hep b {
+  font-size: 13.5px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.hep small {
+  font-size: 12px;
+  letter-spacing: -0.02em;
+}
+.hep.nho {
+  padding-block: 0;
+  border-radius: 10px;
+}
+.hep.nho b {
+  -webkit-line-clamp: 1;
+}
+
+.cac-bai {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 9px;
+}
+.cac-bai em {
+  font-style: normal;
+  font-size: 12.5px;
+  display: block;
+  margin-top: 2px;
+}
+.cham {
+  display: flex;
+  gap: 5px;
+}
+.cham i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c) 32%, var(--base));
+  transition: background 0.2s;
+}
+.cham .d {
+  background: var(--c);
+}
+.thanh {
+  display: block;
+  height: 7px;
+  border-radius: 9px;
+  margin-top: 7px;
+  background: color-mix(in srgb, var(--c) 28%, var(--base));
+}
+.thanh i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: var(--c);
+}
+
+.mep {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 9px;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.dau-gio {
+  top: 0;
+}
+.cuoi-gio {
+  bottom: 0;
+}
+.nho .mep {
+  height: 6px;
+}
+.khoi:hover .mep:after,
+.chon .mep:after,
+.dang .mep:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 30px;
+  height: 3px;
+  margin-left: -15px;
+  border-radius: 4px;
+  background: var(--c);
+}
+.dau-gio:after {
+  top: 2px;
+}
+.cuoi-gio:after {
+  bottom: 2px;
+}
+
+.dang {
+  z-index: 9;
+  overflow: visible;
+  pointer-events: none;
+  background: var(--base);
+  box-shadow:
+    0 0 0 3px var(--c),
+    0 10px 26px color-mix(in srgb, var(--c) 38%, #0000);
+}
+.moi {
+  background: color-mix(in srgb, var(--c) var(--mix), var(--base));
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--c) 38%, #0000);
+  outline: 2.5px dashed var(--c);
+  outline-offset: -2.5px;
+}
+/* Nhãn dính trong khung nhìn khi khối cao hơn phần lưới đang thấy. */
+.khung-nhan {
+  position: absolute;
+  inset: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.nhan {
+  position: sticky;
+  top: 8px;
+  bottom: 8px;
+  padding: 3px 11px;
+  border-radius: 99px;
+  background: var(--acc);
+  color: var(--at);
+  font-size: 13.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.hep .khung-nhan {
+  inset: 0 -60px;
+  justify-content: center;
+}
+.hep .nhan {
+  font-size: 11.5px;
+  padding: 2px 7px;
+}
+/* Cột Chủ Nhật sát mép: nhãn canh phải để không bị cắt. */
+.cot:last-child .hep .khung-nhan {
+  right: 0;
+  justify-content: flex-end;
+}
+
+@media (max-width: 1240px) {
+  .hep {
+    --le: 2px;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 640px) {
+  .hep {
+    --le: 1px;
+    padding: 5px 4px;
+    border-radius: 11px;
+  }
+  .hep b {
+    font-size: 11.5px;
+  }
+}
+/* Cột quá hẹp (.cot là vùng đo): bỏ giờ để tên đủ chỗ, giờ đã có ở vạch bên trái. */
+@container (max-width: 82px) {
+  .hep small {
+    display: none;
+  }
+}

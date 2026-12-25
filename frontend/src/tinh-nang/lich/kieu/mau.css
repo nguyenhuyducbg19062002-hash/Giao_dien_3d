@@ -1,0 +1,102 @@
+/* Ba bảng màu của lịch, chọn theo trường `lich` của giao diện. Đè màu chung vì lịch có nền riêng. */
+.trang-lich {
+  --m-gym: #e2523f;
+  --m-meal: #c4760c;
+  --m-work: #2c7bcb;
+  --m-study: #7a5dcb;
+  --m-me: #1b8f79;
+  --sun: #ffc24a;
+  --base: #fff;
+  --mix: 17%;
+  --ink: #2b2a4c;
+  --soft: #5a5982;
+  --panel: #ffffffb8;
+  --field: #ffffffd9;
+  --dac: #fbf7fb;
+  --acc: #2b2a4c;
+  --at: #fff;
+  --bg: linear-gradient(100deg, #ffdcc9 0%, #e3f0ff 30%, #cde4ff 55%, #ffd3c4 80%, #c5b9ee 100%);
+  --col: linear-gradient(
+    #cfcdf0 0,
+    #dcd6f3 19%,
+    #ffe3d3 27%,
+    #eef7ff 37%,
+    #eef7ff 62%,
+    #ffe2cf 73%,
+    #ecd5e8 80%,
+    #cfcdf0 90%
+  );
+}
+.trang-lich[data-tong='vuon'] {
+  --ink: #23402f;
+  --soft: #4b6555;
+  --dac: #f7faef;
+  --acc: #2f6a48;
+  --bg: linear-gradient(100deg, #fff1bd 0%, #e4f4cf 32%, #c8ead5 60%, #ffe0b8 85%, #f7c6b4 100%);
+  --col: linear-gradient(
+    #cfe3d8 0,
+    #dcebdc 19%,
+    #fff3cb 27%,
+    #f5fbee 37%,
+    #f5fbee 62%,
+    #ffeac4 73%,
+    #f3dcc9 80%,
+    #cfe3d8 90%
+  );
+}
+.trang-lich[data-tong='dem'] {
+  color-scheme: dark;
+  --m-gym: #ff8b78;
+  --m-meal: #f3b04d;
+  --m-work: #79b8ff;
+  --m-study: #b9a3ff;
+  --m-me: #62d3bb;
+  --ink: #f3f1ff;
+  --soft: #b6b4dc;
+  --panel: #1d1e45b8;
+  --field: #34356a;
+  --base: #24254f;
+  --dac: #24254f;
+  --mix: 36%;
+  --acc: #ffc24a;
+  --at: #2b2a4c;
+  --bg: linear-gradient(100deg, #4a3b6e 0%, #2b3a74 35%, #26306a 60%, #533b72 85%, #2a2456 100%);
+  --col: linear-gradient(
+    #17183b 0,
+    #25234f 19%,
+    #4a3a5e 27%,
+    #2c3f73 37%,
+    #2c3f73 62%,
+    #543d62 73%,
+    #3a2d5b 80%,
+    #17183b 90%
+  );
+}
+.trang-lich .i {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.2;
+}
+.trang-lich ::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+.trang-lich input,
+.trang-lich textarea {
+  user-select: text;
+}
+.trang-lich .o-nhap,
+.trang-lich select {
+  width: 100%;
+  border: 0;
+  border-radius: 15px;
+  background: var(--field);
+  padding: 8px 12px;
+  font-weight: 600;
+}
+.trang-lich select {
+  border-right: 10px solid #0000;
+}
+.trang-lich option {
+  background: var(--base);
+}
