@@ -1,0 +1,74 @@
+main {
+  position: fixed;
+  inset: 0;
+  padding: 66px max(5vw, 30px) 110px;
+  background: #1b153ae8;
+  color: #fff;
+  overflow: auto;
+  scrollbar-color: #ffffff50 #0000;
+}
+.tim {
+  display: block;
+  width: min(460px, 90%);
+  margin: 0 auto 16px;
+  border: 0;
+  border-radius: 18px;
+  padding: 12px 20px;
+  font-size: 18px;
+  background: #ffffffeb;
+  color: #2b2a4c;
+}
+.tim::placeholder {
+  color: #65638a;
+}
+.nhom {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.nhom button {
+  padding: 7px 16px;
+  border-radius: 99px;
+  background: #ffffff26;
+}
+.nhom button:hover {
+  background: #ffffff40;
+}
+.nhom .on {
+  background: #fff !important;
+  color: #2b2a4c;
+}
+.nhom .xep {
+  margin-left: 16px;
+}
+.cai {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.cai .i {
+  width: 17px;
+  height: 17px;
+}
+.nhom p {
+  flex-basis: 100%;
+  margin-top: 8px;
+  text-align: center;
+}
+.cac-nhom {
+  max-width: 1180px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+  gap: 16px;
+}
+.loi {
+  width: fit-content;
+  margin: 0 auto 16px;
+  padding: 8px 18px;
+  border-radius: 99px;
+  background: #fff;
+  color: #a3211f;
+}

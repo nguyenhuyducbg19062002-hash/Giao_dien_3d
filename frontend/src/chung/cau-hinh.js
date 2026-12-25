@@ -35,6 +35,7 @@ export const MAC_DINH = {
   terminal: { nut: null, thuMuc: null },
   khayTep: [],
   anhSangDem: false,
+  nhac: [],
 }
 
 /** Cấu hình dùng chung mọi cửa sổ. Đọc trực tiếp, sửa bằng dat(). */

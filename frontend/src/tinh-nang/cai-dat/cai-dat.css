@@ -1,0 +1,100 @@
+.cai-dat {
+  container-type: inline-size;
+  position: fixed;
+  inset: 0;
+  display: flex;
+  gap: 14px;
+  padding: 14px 10px 0 14px;
+  background: var(--dac);
+}
+.cai-dat nav {
+  width: 226px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 3px 3px 14px;
+  scrollbar-width: thin;
+}
+.cai-dat nav button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 13px;
+  border-radius: 14px;
+  text-align: left;
+}
+.cai-dat nav button:not(.on):hover {
+  background: var(--field);
+}
+.cai-dat nav .noi {
+  margin-top: 12px;
+  box-shadow: inset 0 0 0 2px var(--acc);
+  font-weight: 800;
+}
+.cai-dat nav .on {
+  background: var(--acc);
+  color: var(--at);
+}
+.cai-dat .noi-dung {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 12px 24px 6px;
+  scrollbar-width: thin;
+}
+.cai-dat .noi-dung > * {
+  flex-shrink: 0;
+}
+.cai-dat h2 {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.cai-dat p {
+  color: var(--soft);
+}
+.cai-dat .noi-dung > :is(.pri, .sec) {
+  align-self: flex-start;
+}
+.cai-dat .r2 > span {
+  min-width: 112px;
+}
+.cai-dat .r2 option {
+  background: var(--field);
+}
+.cai-dat .loi {
+  color: #c22f2c;
+}
+[data-dark='1'] .cai-dat .loi {
+  color: #ff9d96;
+}
+.cai-dat .lien-ket {
+  text-decoration: underline;
+}
+.cai-dat .loi-ve {
+  display: none;
+}
+@container (max-width: 760px) {
+  .cai-dat nav {
+    width: 52px;
+  }
+  .cai-dat nav button {
+    padding: 12px 13px;
+  }
+  .cai-dat nav span {
+    display: none;
+  }
+  .cai-dat .r2 {
+    flex-wrap: wrap;
+  }
+  .cai-dat .noi-dung > .loi-ve {
+    display: flex;
+    margin-top: auto;
+  }
+}

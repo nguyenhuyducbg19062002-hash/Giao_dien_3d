@@ -3,6 +3,12 @@ import { reactive } from 'vue'
 const NGUONG_KEO = 7
 const NGUONG_BO = 80
 
+/**
+ * Danh sách ghim mới sau khi kéo. hien: thứ tự các ô đang thấy, đã bỏ id nếu kéo ra ngoài.
+ * Ứng dụng ghim mà đang không thấy (danh sách chưa tải xong, đã gỡ) được giữ lại ở cuối.
+ */
+export const ghepThuTu = (cu, hien, id) => [...hien, ...cu.filter((x) => x !== id && !hien.includes(x))]
+
 /* Kéo biểu tượng để đổi chỗ, kéo ra khỏi thanh để bỏ ghim.
    chieu(): { doc: thanh nằm dọc, huong: -1 | 1 phía rời thanh }. */
 export function dungKeoDock({ layDs, chieu, xong }) {

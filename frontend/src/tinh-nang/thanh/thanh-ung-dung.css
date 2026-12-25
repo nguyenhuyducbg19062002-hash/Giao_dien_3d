@@ -83,8 +83,8 @@
 }
 .sep {
   width: 1.5px;
-  height: 40px;
-  margin: 6px 0;
+  height: calc(var(--dz) * 0.77);
+  align-self: center;
   background: #ffffffa0;
   flex: none;
 }
@@ -131,15 +131,18 @@
 }
 [data-dock='trai'] .sep,
 [data-dock='phai'] .sep {
-  width: 40px;
+  width: calc(var(--dz) * 0.77);
   height: 1.5px;
-  margin: 0 6px;
 }
 [data-dock='trai'] .di .ai {
   transform-origin: 0 50%;
 }
 [data-dock='phai'] .di .ai {
   transform-origin: 100% 50%;
+}
+[data-dock='trai'] .di em,
+[data-dock='phai'] .di em {
+  max-width: 128px;
 }
 [data-dock='trai'] .di em {
   left: calc(100% + 34px);
@@ -155,42 +158,29 @@
   transform: translateY(-50%);
 }
 
-/* Tự ẩn: một dải gần như trong suốt ở mép vẫn nhận chuột để gọi thanh ra. */
+/* Tự ẩn: thanh trượt hẳn ra ngoài, chừa một dải 3 điểm ảnh gần như trong suốt ở mép để gọi ra. */
 .an .dock::before {
   content: '';
   position: absolute;
-  inset: -16px;
+  inset: -3px -16px -14px;
+  z-index: -1;
   background: #00000003;
 }
-.an .dock:not(:hover, :focus-within) {
-  translate: 0 calc(100% + 4px);
+[data-dock='trai'] .an .dock::before {
+  inset: -16px -3px -16px -14px;
 }
-[data-dock='trai'] .an .dock:not(:hover, :focus-within) {
-  translate: calc(-100% - 4px) 0;
+[data-dock='phai'] .an .dock::before {
+  inset: -16px -14px -16px -3px;
 }
-[data-dock='phai'] .an .dock:not(:hover, :focus-within) {
-  translate: calc(100% + 4px) 0;
+.an:not(.giu) .dock:not(:hover, :has(:focus-visible)) {
+  translate: 0 calc(100% + 12px);
 }
-
-.menu {
-  pointer-events: auto;
-  position: absolute;
-  display: grid;
-  min-width: 210px;
-  max-width: 300px;
-  padding: 6px;
-  border-radius: 16px;
-  background: var(--dac);
-  box-shadow: 0 0 0 1px #0d082a20;
+[data-dock='thanh'] .an:not(.giu) .dock:not(:hover, :has(:focus-visible)) {
+  translate: 0 100%;
 }
-.menu button {
-  text-align: left;
-  padding: 4px 12px;
-  border-radius: 11px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+[data-dock='trai'] .an:not(.giu) .dock:not(:hover, :has(:focus-visible)) {
+  translate: calc(-100% - 12px) 0;
 }
-.menu button:hover {
-  background: var(--field);
+[data-dock='phai'] .an:not(.giu) .dock:not(:hover, :has(:focus-visible)) {
+  translate: calc(100% + 12px) 0;
 }

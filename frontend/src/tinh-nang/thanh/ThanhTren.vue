@@ -101,7 +101,7 @@ header :deep(.i) {
 .thanh > * {
   pointer-events: auto;
 }
-.thanh button:not(.ten) span {
+.thanh button:not(.ten) span:not(.may) {
   display: none;
 }
 .an::after {
@@ -109,11 +109,11 @@ header :deep(.i) {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -6px;
-  height: 8px;
+  bottom: -3px;
+  height: 4px;
   background: #00000003;
 }
-.an:not(:hover, :focus-within) {
-  translate: 0 -30px;
+.an:not(:hover, :has(:focus-visible)) {
+  translate: 0 -100%;
 }
 </style>

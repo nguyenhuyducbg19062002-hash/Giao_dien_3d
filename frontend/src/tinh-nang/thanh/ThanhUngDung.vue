@@ -1,47 +1,57 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { moCuaSo } from '@/api.js'
 import { cauHinh, dat } from '@/chung/cau-hinh.js'
 import Icon from '@/chung/Icon.vue'
 import OUngDung from '@/chung/OUngDung.vue'
-import { boGhim, dangMo, dieuKhienCuaSo, ghim, moUngDung, timUngDung } from '@/chung/ung-dung.js'
+import { dangMo, dieuKhienCuaSo, moUngDung, timUngDung } from '@/chung/ung-dung.js'
 import { timGiaoDien } from '@/tinh-nang/giao-dien/tra-cuu.js'
-import { dungKeoDock } from './keo-dock.js'
+import { coVua } from './co-dock.js'
+import { cuaSoCua, gopDangChay } from './dang-chay.js'
+import { dungKeoDock, ghepThuTu } from './keo-dock.js'
+import MenuUngDung from './MenuUngDung.vue'
 
+/* Sát mép dưới: hai đầu là tên app và đồng hồ của thanh trên. */
+const CHO_HAI_DAU = 2 * 440
 const thanh = ref(null)
 const menu = ref(null)
+const khung = ref({ rong: innerWidth, cao: innerHeight })
 const doc = computed(() => ['trai', 'phai'].includes(cauHinh.boCuc.dock))
 const dang = computed(() => timGiaoDien(cauHinh.giaoDien.ui).dang)
 const daGhim = computed(() => cauHinh.dock.map(timUngDung).filter(Boolean))
+const cua = (id) => cuaSoCua(dangMo.value, id)
 
-/* Ứng dụng đang mở mà chưa ghim, gộp các cửa sổ của cùng một ứng dụng. */
-const dangChay = computed(() => {
-  const ra = new Map()
-  for (const c of dangMo.value) {
-    if (cauHinh.dock.includes(c.ungDung)) continue
-    const khoa = c.ungDung ?? c.nhom
-    if (!ra.has(khoa)) {
-      const a = timUngDung(c.ungDung)
-      ra.set(khoa, {
-        id: khoa,
-        ten: a?.ten ?? c.ten,
-        anh: a?.anh ?? '/api/anh/cua-so?tay=' + c.tay,
-        ghimDuoc: !!a,
-      })
-    }
-  }
-  return [...ra.values()]
+const dangChay = ref([])
+watch(
+  [dangMo, daGhim],
+  () => (dangChay.value = gopDangChay(dangMo.value, cauHinh.dock, dangChay.value, timUngDung)),
+  { immediate: true },
+)
+
+const kichThuoc = computed(() => {
+  const { rong, cao } = khung.value
+  const c = coVua({
+    muon: cauHinh.boCuc.co,
+    dai: doc.value ? cao : rong - (cauHinh.boCuc.dock === 'thanh' ? CHO_HAI_DAU : 0),
+    soO: daGhim.value.length + dangChay.value.length + 1,
+    soVach: dangChay.value.length ? 2 : 1,
+  })
+  return { '--dz': c.co + 'px', gap: c.khe + 'px' }
 })
-const cuaSoCua = (id) => dangMo.value.filter((c) => (c.ungDung ?? c.nhom) === id)
+const doKhung = () => (khung.value = { rong: innerWidth, cao: innerHeight })
+onMounted(() => addEventListener('resize', doKhung))
+onBeforeUnmount(() => removeEventListener('resize', doKhung))
 
 const { keo, batDau, kieu, vuaKeo } = dungKeoDock({
-  layDs: () => cauHinh.dock,
+  layDs: () => daGhim.value.map((a) => a.id),
   chieu: () => ({ doc: doc.value, huong: cauHinh.boCuc.dock === 'trai' ? 1 : -1 }),
-  xong: (ds) => dat('dock', ds),
+  xong: (ds, id) => dat('dock', ghepThuTu(cauHinh.dock, ds, id)),
 })
 
+const cacO = () => thanh.value.querySelectorAll('.di')
 function phongTo(e) {
-  for (const n of thanh.value.querySelectorAll('.di')) {
+  if (menu.value || keo.id) return
+  for (const n of cacO()) {
     const r = n.getBoundingClientRect()
     const xa = doc.value
       ? Math.abs(e.clientY - r.top - r.height / 2)
@@ -49,13 +59,13 @@ function phongTo(e) {
     n.style.setProperty('--s', (1 + 0.42 * Math.max(0, 1 - xa / 120)).toFixed(3))
   }
 }
-const thuVe = () => thanh.value.querySelectorAll('.di').forEach((n) => n.style.setProperty('--s', 1))
+const thuVe = () => cacO().forEach((n) => n.style.setProperty('--s', 1))
 
 /* Như thanh tác vụ: chưa mở thì mở, đang dùng thì thu nhỏ, nhiều cửa sổ thì chuyển vòng. */
 function bam(a) {
-  menu.value = null
   if (vuaKeo()) return
-  const ds = cuaSoCua(a.id)
+  menu.value = null
+  const ds = cua(a.id)
   if (!ds.length) return moUngDung(a)
   const i = ds.findIndex((c) => c.dangDung)
   if (i < 0) return dieuKhienCuaSo(ds[0].tay, 'hien')
@@ -63,38 +73,40 @@ function bam(a) {
   return dieuKhienCuaSo(ds[(i + 1) % ds.length].tay, 'hien')
 }
 
-function moMenu(e, a, daGhimRoi) {
-  const r = e.currentTarget.getBoundingClientRect()
-  const cho = { duoi: 'bottom', thanh: 'bottom', trai: 'left', phai: 'right' }[cauHinh.boCuc.dock]
-  const sat = { bottom: innerHeight - r.top + 8, left: r.right + 10, right: innerWidth - r.left + 10 }[cho]
-  menu.value = {
-    a,
-    daGhimRoi,
-    ds: cuaSoCua(a.id),
-    kieu: {
-      [cho]: sat + 'px',
-      [doc.value ? 'top' : 'left']: (doc.value ? r.top : Math.max(8, r.left - 60)) + 'px',
-    },
+function moMenu(e, ungDung, ghimRoi) {
+  thuVe()
+  const o = e.currentTarget.getBoundingClientRect()
+  const t = thanh.value.getBoundingClientRect()
+  const kieuMenu = {}
+  if (doc.value) {
+    kieuMenu.width = '150px'
+    if (cauHinh.boCuc.dock === 'trai') kieuMenu.left = t.right + 5 + 'px'
+    else kieuMenu.right = innerWidth - t.left + 5 + 'px'
+    if (o.top < innerHeight / 2) kieuMenu.top = Math.max(8, o.top) + 'px'
+    else kieuMenu.bottom = Math.max(8, innerHeight - o.bottom) + 'px'
+  } else {
+    kieuMenu.bottom = innerHeight - t.top + 2 + 'px'
+    kieuMenu.left = Math.max(8, Math.min(innerWidth - 628, o.left - 60)) + 'px'
   }
-}
-function chon(viec) {
-  const { a, ds } = menu.value
-  menu.value = null
-  if (viec === 'mo') moUngDung(a)
-  if (viec === 'ghim') ghim(a.id)
-  if (viec === 'bo') boGhim(a.id)
-  if (viec === 'dong') ds.forEach((c) => dieuKhienCuaSo(c.tay, 'dong'))
+  menu.value = { ungDung, ghimRoi, kieu: kieuMenu }
 }
 </script>
 
 <template>
-  <div class="vung" :class="{ an: cauHinh.boCuc.anDock }" @pointerleave="menu = null">
-    <nav ref="thanh" class="dock" aria-label="Thanh ứng dụng" @pointermove="phongTo" @pointerleave="thuVe">
+  <div class="vung" :class="{ an: cauHinh.boCuc.anDock, giu: menu || keo.id }" @pointerleave="menu = null">
+    <nav
+      ref="thanh"
+      class="dock"
+      aria-label="Thanh ứng dụng"
+      :style="kichThuoc"
+      @pointermove="phongTo"
+      @pointerleave="thuVe"
+    >
       <button
         v-for="a in daGhim"
         :key="a.id"
         class="di"
-        :class="{ keo: keo.id === a.id, ra: keo.id === a.id && keo.ra, mo: cuaSoCua(a.id).length }"
+        :class="{ keo: keo.id === a.id, ra: keo.id === a.id && keo.ra, mo: cua(a.id).length }"
         :style="kieu(a.id, doc)"
         :data-ghim="a.id"
         :aria-label="a.ten"
@@ -123,24 +135,15 @@ function chon(viec) {
         <span><Icon ten="plus" /></span><em>Tùy chỉnh thanh ứng dụng</em>
       </button>
     </nav>
-    <div v-if="menu" class="menu" role="menu" :style="menu.kieu">
-      <button
-        v-for="c in menu.ds"
-        :key="c.tay"
-        role="menuitem"
-        @click="(dieuKhienCuaSo(c.tay, 'hien'), (menu = null))"
-      >
-        {{ c.ten }}
-      </button>
-      <button v-if="menu.a.trang || timUngDung(menu.a.id)" role="menuitem" @click="chon('mo')">
-        Mở cửa sổ mới
-      </button>
-      <button v-if="menu.daGhimRoi" role="menuitem" @click="chon('bo')">Bỏ khỏi thanh ứng dụng</button>
-      <button v-else-if="menu.a.ghimDuoc" role="menuitem" @click="chon('ghim')">
-        Ghim vào thanh ứng dụng
-      </button>
-      <button v-if="menu.ds.length" role="menuitem" @click="chon('dong')">Đóng cửa sổ</button>
-    </div>
+    <MenuUngDung
+      v-if="menu"
+      :ung-dung="menu.ungDung"
+      :cua-so="cua(menu.ungDung.id)"
+      :da-ghim="menu.ghimRoi"
+      :ngang="!doc"
+      :style="menu.kieu"
+      @xong="menu = null"
+    />
   </div>
 </template>
 

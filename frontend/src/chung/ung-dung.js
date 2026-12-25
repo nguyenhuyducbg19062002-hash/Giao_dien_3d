@@ -13,6 +13,7 @@ const CO_SAN = [
   { id: 'spotify', ten: 'Nhạc', hinh: 'headphones', nhom: 'Giải trí', trang: 'nhac' },
   { id: 'term', ten: 'Terminal', hinh: 'square-terminal', nhom: 'Làm việc', trang: 'terminal' },
   { id: 'caidat', ten: 'Cài đặt', hinh: 'settings', nhom: 'Hệ thống', trang: 'cai-dat' },
+  { id: 'caiapp', ten: 'Cài và gỡ ứng dụng', hinh: 'package', nhom: 'Hệ thống', trang: 'cai-ung-dung' },
   { id: 'rac', ten: 'Thùng rác', hinh: 'trash-2', nhom: 'Hệ thống', trang: 'tep', thamSo: { mo: 'rac' } },
 ].map((a, stt) => ({ ...a, stt }))
 
@@ -29,6 +30,8 @@ export const tatCaUngDung = computed(() =>
 )
 
 export const timUngDung = (id) => tatCaUngDung.value.find((a) => a.id === id)
+
+nghe('ung-dung', (ds) => (cuaWindows.value = ds))
 
 export async function taiUngDung() {
   cuaWindows.value = await doc('ung-dung')
