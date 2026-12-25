@@ -10,3 +10,6 @@ graphify-out/*
 !graphify-out/graph.json
 !graphify-out/graph.html
 dong-goi/tam/
+
+# hình nền của người khác, chỉ dùng riêng trên máy
+frontend/public/goi/
