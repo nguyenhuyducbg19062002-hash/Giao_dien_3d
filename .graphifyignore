@@ -1,2 +1,6 @@
 frontend/public/goi/
 backend/src/main/resources/static/
+CL*.md
+.cl*/
+dong-goi/tam/
+dist/

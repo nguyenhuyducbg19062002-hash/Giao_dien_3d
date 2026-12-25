@@ -1,0 +1,50 @@
+﻿; Các câu hiện ra khi cài và gỡ Nhịp Ngày. Câu nào thiếu thì lấy tiếng Anh của Inno Setup.
+[LangOptions]
+LanguageName=Tiếng Việt
+LanguageID=$042A
+LanguageCodePage=0
+
+[Messages]
+SetupAppTitle=Cài đặt
+SetupWindowTitle=Cài đặt %1
+UninstallAppTitle=Gỡ cài đặt
+UninstallAppFullTitle=Gỡ %1
+ButtonBack=< &Quay lại
+ButtonNext=&Tiếp >
+ButtonInstall=&Cài đặt
+ButtonOK=Đồng ý
+ButtonCancel=Hủy
+ButtonYes=&Có
+ButtonNo=&Không
+ButtonFinish=&Xong
+ExitSetupTitle=Dừng cài đặt
+ExitSetupMessage=Chưa cài xong. Dừng bây giờ thì ứng dụng chưa dùng được.%n%nBạn muốn dừng?
+WizardSelectTasks=Chọn thêm
+SelectTasksDesc=Bạn muốn làm thêm việc gì?
+SelectTasksLabel2=Chọn những việc cần làm khi cài [name], rồi bấm Tiếp.
+WizardReady=Sẵn sàng cài
+ReadyLabel1=Đã sẵn sàng cài [name] lên máy của bạn.
+ReadyLabel2a=Bấm Cài đặt để bắt đầu, hoặc Quay lại để xem lại lựa chọn.
+ReadyLabel2b=Bấm Cài đặt để bắt đầu.
+ReadyMemoTasks=Việc làm thêm:
+WizardPreparing=Đang chuẩn bị
+PreparingDesc=Đang chuẩn bị cài [name].
+WizardInstalling=Đang cài
+InstallingLabel=Chờ một chút, đang cài [name].
+FinishedHeadingLabel=Đã cài xong [name]
+FinishedLabelNoIcons=[name] đã được cài lên máy của bạn.
+FinishedLabel=[name] đã được cài lên máy của bạn. Mở bằng biểu tượng ngoài màn hình hoặc trong menu Start.
+ClickFinish=Bấm Xong để đóng cửa sổ này.
+RunEntryExec=Mở %1
+StatusCreateDirs=Đang tạo thư mục...
+StatusExtractFiles=Đang chép tệp...
+StatusCreateIcons=Đang tạo biểu tượng...
+StatusSavingUninstall=Đang lưu thông tin gỡ cài đặt...
+StatusRunProgram=Đang hoàn tất...
+CannotInstallNow=Chưa cài được. Bấm Hủy để thoát.
+ConfirmUninstall=Bạn muốn gỡ %1?
+UninstallStatusLabel=Chờ một chút, đang gỡ %1.
+UninstalledAll=Đã gỡ %1.
+UninstalledMost=Đã gỡ %1, còn sót vài tệp có thể tự xóa.
+WizardUninstalling=Đang gỡ
+StatusUninstalling=Đang gỡ %1...

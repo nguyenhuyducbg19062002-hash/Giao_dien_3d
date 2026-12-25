@@ -48,8 +48,9 @@ public final class App {
     public static void main(String[] a) throws Exception {
         List<String> lenh = List.of(a);
         App app = new App();
-        if (lenh.contains("--khoi-phuc")) {
+        if (lenh.contains("--khoi-phuc") || lenh.contains("--go-bo")) {
             app.hopLenh.tatBanDangChay();
+            if (lenh.contains("--go-bo")) TuChay.dat(false);
             app.cheDo.veWindows();
             System.exit(0);
         }
